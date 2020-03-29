@@ -147,6 +147,17 @@ than we can return this as list or set:
 ```java
 List<String> list = config.getStringList("some.property");
 ```
+## Overrided configuration file
+Implementation of the **cute-config** allows you to override properties from main configuration as follow:
+```java
+CuteConfiguration confg = CuteConfiguration.builder()
+    .filePath("main.properties")
+    .overridedFilePath("overrided.properties")
+    .refreshPeriodMS(30_000)
+    .build();
+```
+In this case, if the property exists in the both confugration files, then value will be getting from *overrided.properties*
+
 ## IntervalPostProcessor
 The library has own post-processor handler, known as _IntervalPostProcessor_. It allows to handle _set_, _list_ and _map_ values, as:
 ```properties
